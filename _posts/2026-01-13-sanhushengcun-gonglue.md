@@ -1,11 +1,11 @@
 ---
-publish: true
-category: 读书/金融
-tags:
-  - 读书
-  - 金融
 title: 散户生存攻略
+date: 2026-01-13 20:00:00 +0800
+categories: [读书]
+tags: [金融]
+description: 《散户生存攻略》（玉名）读书笔记，30 条划线，0 条想法。
 ---
+
 # 散户生存攻略
 
 >  ![散户生存攻略](https://cdn.weread.qq.com/weread/cover/37/YueWen_27445339/t6_YueWen_27445339.jpg "散户生存攻略")
