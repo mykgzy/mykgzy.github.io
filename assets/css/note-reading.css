@@ -1,0 +1,130 @@
+/* Article reading surface only. Palette from Guo / Blue Topaz. */
+main article[data-toc] {
+  --note-font: "JetBrains Mono", "霞鹜文楷", "LXGW WenKai", "Microsoft YaHei", sans-serif;
+  --note-mono: "JetBrains Mono", "霞鹜文楷等宽", "LXGW WenKai Mono", Consolas, monospace;
+  --paper: #faf8f3;
+  --ink: #283344;
+  --muted: #52637a;
+  --accent: #285d98;
+  --inline: #d2121e;
+  --mark: #f3e4ae;
+  --quote: #e6f3e8;
+  --thead: #e8eef6;
+  --h1: #244b78;
+  --h2: #236b58;
+  --h3: #72509b;
+  --h4: #995a2a;
+  --h5: #59677a;
+  --h6: #52637a;
+}
+:root[data-bs-theme="dark"] main article[data-toc] {
+  --paper: #282b30;
+  --ink: #dde3eb;
+  --muted: #b0bed0;
+  --accent: #9bc4f0;
+  --inline: #f28b91;
+  --mark: #534a30;
+  --quote: #223d35;
+  --thead: #303c4d;
+  --h1: #9ec6f0;
+  --h2: #8dceb5;
+  --h3: #c5ace7;
+  --h4: #e4b184;
+  --h5: #b5bfce;
+  --h6: #b0bed0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) main article[data-toc] {
+    --paper: #282b30;
+    --ink: #dde3eb;
+    --muted: #b0bed0;
+    --accent: #9bc4f0;
+    --inline: #f28b91;
+    --mark: #534a30;
+    --quote: #223d35;
+    --thead: #303c4d;
+    --h1: #9ec6f0;
+    --h2: #8dceb5;
+    --h3: #c5ace7;
+    --h4: #e4b184;
+    --h5: #b5bfce;
+    --h6: #b0bed0;
+  }
+}
+/* Extend the paper into the gutter without changing Bootstrap column widths. */
+main article[data-toc] > :is(header, .content) {
+  background-color: var(--paper);
+  box-shadow: 0 0 0 min(1rem, 3vw) var(--paper);
+  border-radius: .25rem;
+}
+main article[data-toc] > header { margin-bottom: 2rem; }
+main article[data-toc] > header :is(h1, .post-desc),
+main article[data-toc] > .content,
+main article[data-toc] > .content :is(h1,h2,h3,h4,h5,h6,table:not(.rouge-table)) {
+  font-family: var(--note-font);
+}
+main article[data-toc] > header .post-desc { color: var(--muted); }
+main article[data-toc] > .content {
+  font-size: clamp(1rem, .94rem + .25vw, 1.125rem);
+  line-height: 1.85;
+  color: var(--ink);
+  --text-color: var(--ink);
+  --link-color: var(--accent);
+  --code-color: var(--inline);
+  --highlight-bg-color: #2d2d30;
+  --highlighter-rouge-color: #e4e4e8;
+  --language-border-color: #404047;
+  --highlight-lineno-color: #aebcc3;
+  --code-header-icon-color: #bac7d4;
+  --code-header-text-color: #c3ced9;
+  --code-header-muted-color: #64646c;
+}
+main article[data-toc] > .content :is(p,li) { line-height: 1.85; }
+main article[data-toc] > :is(header, .content) h1 { color: var(--h1); }
+main article[data-toc] > .content h2 { color: var(--h2); }
+main article[data-toc] > .content h3 { color: var(--h3); }
+main article[data-toc] > .content h4 { color: var(--h4); }
+main article[data-toc] > .content h5 { color: var(--h5); }
+main article[data-toc] > .content h6 { color: var(--h6); }
+main article[data-toc] > .content mark { background: var(--mark); color: inherit; }
+main article[data-toc] > .content blockquote:not([class*="prompt-"]) {
+  background: var(--quote);
+  color: var(--ink);
+  border-left: .22rem solid var(--h2);
+  padding: .75em 1em;
+  border-radius: 0 .4rem .4rem 0;
+}
+main article[data-toc] > .content table:not(.rouge-table) th { background: var(--thead); color: var(--ink); }
+main article[data-toc] > .content :is(code,pre,kbd) {
+  font-family: var(--note-mono);
+  font-variant-ligatures: none;
+}
+main article[data-toc] > .content code:not(pre code, .highlight code) {
+  color: var(--inline);
+  font-size: .91em;
+  overflow-wrap: anywhere;
+}
+
+/* Rouge renders numbered blocks as a table inside code. Keep the copy controls. */
+main article[data-toc] > .content :is(div.highlighter-rouge, .code-header, .highlight, pre) {
+  color: #e4e4e8;
+  background: #2d2d30;
+}
+main article[data-toc] > .content .highlight :is(code, .rouge-table, .rouge-code, pre) {
+  font-family: var(--note-mono);
+  font-size: .96rem;
+  line-height: 1.65;
+  color: #e4e4e8;
+}
+main article[data-toc] > .content .highlight .rouge-gutter pre { color: #aebcc3; }
+main article[data-toc] > .content .highlight :is(.k,.kd,.kn,.kp,.kr,.kv,.nb,.bp) { color: #d8aef1; }
+main article[data-toc] > .content .highlight :is(.s,.s1,.s2,.sa,.sb,.sc,.sd,.se,.sh,.si,.sr,.ss,.sx,.dl) { color: #b7df9a; }
+main article[data-toc] > .content .highlight :is(.nf,.fm,.nd,.nn) { color: #efda9d; }
+main article[data-toc] > .content .highlight :is(.na,.no,.nl,.nv,.vi,.vg,.vc,.vm) { color: #9acdf3; }
+main article[data-toc] > .content .highlight :is(.nc,.ne,.kt) { color: #bfbaf5; }
+main article[data-toc] > .content .highlight :is(.n,.nx,.py,.w,.x) { color: #d8e1ef; }
+main article[data-toc] > .content .highlight :is(.c,.c1,.ch,.cm,.cp,.cpf,.cs) { color: #aebcc3; }
+main article[data-toc] > .content .highlight :is(.m,.mb,.mf,.mh,.mi,.il,.mo,.kc,.l,.ld) { color: #f4bd99; }
+main article[data-toc] > .content .highlight :is(.o,.ow,.p,.pi) { color: #d8d8dd; }
+main article[data-toc] > .content .highlight :is(.nt,.err,.gr,.gd) { color: #f2adad; background: transparent; }
+main article[data-toc] > .content .highlight .gi { color: #b7df9a; background: transparent; }
